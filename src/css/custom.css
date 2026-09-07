@@ -293,7 +293,7 @@ article h1 {
 }
 
 .markdown ul > li::before {
-  content: 'n/a';
+  content: '—';
   color: var(--hpc-ink-faint);
   display: inline-block;
   width: 1.15rem;
@@ -306,6 +306,26 @@ article h1 {
 
 .markdown ol {
   padding-left: 1.35rem;
+}
+
+/* References: a bibliography rather than a bulleted list. Entries hang from
+   their first line, so the author names form the scanning column. */
+.markdown h2[id='references'] + ul {
+  padding-left: 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.markdown h2[id='references'] + ul > li {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  padding-left: 1.6rem;
+  text-indent: -1.6rem;
+  overflow-wrap: break-word;
+}
+
+.markdown h2[id='references'] + ul > li::before {
+  content: none;
 }
 
 /* Numbered sections, mirrored in the table of contents. */
@@ -814,6 +834,11 @@ article header h2 a {
   text-decoration: none;
 }
 
+.blog-wrapper .avatar__intro [class*='authorTitle_'] {
+  padding-top: 0.35rem;
+  padding-bottom: 0.25rem;
+}
+
 .blog-wrapper .badge,
 .blog-wrapper a[class*='tag_'] {
   border: 0;
@@ -942,4 +967,33 @@ html {
 [class*='sidebarViewport']::-webkit-scrollbar-thumb,
 .theme-code-block pre::-webkit-scrollbar-thumb {
   border-width: 3px;
+}
+
+/* Figures are black line drawings on a transparent ground (essays/figures).
+   Inverting them gives light ink on the dark paper. */
+.markdown figure {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.markdown figure p {
+  margin: 0;
+}
+
+.markdown figure img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+[data-theme='dark'] .markdown figure img {
+  filter: invert(0.87);
+}
+
+.markdown figcaption {
+  max-width: 36rem;
+  margin: 0.9rem auto 0;
+  color: var(--hpc-ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
 }

@@ -1,0 +1,33 @@
+% Shared preamble. Black ink only: figures are inverted by the site in dark mode,
+% so shading is black with an opacity, never grey or white.
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.multipart,patterns}
+\pgfplotsset{compat=1.17}
+\tikzset{
+  >={Stealth[length=5pt,width=4.2pt]},
+  every picture/.style={line width=.55pt,line cap=round,line join=round},
+  every node/.style={inner sep=3pt},
+  state/.style={circle,draw,minimum size=19pt,inner sep=0pt},
+  small/.style={font=\footnotesize},
+  rel/.style={densely dashed,line width=.45pt},
+  lab/.style={font=\small},
+  tone1/.style={fill=black,fill opacity=.13,text opacity=1},
+  tone2/.style={fill=black,fill opacity=.30,text opacity=1},
+  code/.style={font=\ttfamily\small},
+}
+\pgfplotsset{
+  every axis/.append style={
+    width=7.4cm,height=5.9cm,axis lines=left,axis line style={-,line width=.45pt},
+    tick style={black,line width=.4pt},tick align=outside,tickwidth=3pt,
+    ticklabel style={font=\footnotesize},label style={font=\small},title style={font=\small},
+    ymajorgrids,grid style={black,opacity=.12,line width=.35pt},clip=false,
+    minor tick style={draw=none},
+  },
+  s1/.style={black,line width=.9pt,mark=*,mark size=1.5pt},
+  s2/.style={black,line width=.9pt,densely dashed,mark=square*,mark size=1.4pt,mark options={solid}},
+  s3/.style={black,line width=.9pt,densely dotted,mark=triangle*,mark size=2pt,mark options={solid}},
+  /tikz/endlab/.style={font=\footnotesize,anchor=west,inner sep=3pt},
+}
