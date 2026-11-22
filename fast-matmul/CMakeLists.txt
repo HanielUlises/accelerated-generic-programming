@@ -1,0 +1,51 @@
+cmake_minimum_required(VERSION 3.22)
+project(fast_matmul LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+option(FMM_SANITIZE "Build the tests with AddressSanitizer and UBSan" OFF)
+
+add_library(fmm INTERFACE)
+target_include_directories(fmm INTERFACE include)
+target_compile_options(fmm INTERFACE -Wall -Wextra -Wpedantic)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  # The rank-48 Brent check evaluates 4096 equations during translation.
+  target_compile_options(fmm INTERFACE -fconstexpr-ops-limit=268435456)
+elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  target_compile_options(fmm INTERFACE -fconstexpr-steps=268435456)
+endif()
+
+enable_testing()
+add_executable(test_fmm tests/test_fmm.cpp)
+target_link_libraries(test_fmm PRIVATE fmm)
+if(FMM_SANITIZE)
+  target_compile_options(test_fmm PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
+  target_link_options(test_fmm PRIVATE -fsanitize=address,undefined)
+endif()
+add_test(NAME test_fmm COMMAND test_fmm)
+
+add_executable(bench_fmm bench/bench_fmm.cpp)
+target_link_libraries(bench_fmm PRIVATE fmm)
+target_compile_options(bench_fmm PRIVATE -march=native)
+
+# A system BLAS, used only as a reference point in the benchmark.  OpenBLAS
+# is preferred; otherwise any CBLAS found is used and named in the output.
+find_library(FMM_OPENBLAS openblas)
+find_library(FMM_CBLAS cblas)
+find_path(FMM_CBLAS_INCLUDE cblas.h PATH_SUFFIXES x86_64-linux-gnu openblas)
+if(FMM_CBLAS_INCLUDE AND (FMM_OPENBLAS OR FMM_CBLAS))
+  if(FMM_OPENBLAS)
+    set(FMM_BLAS_LIB ${FMM_OPENBLAS})
+  else()
+    set(FMM_BLAS_LIB ${FMM_CBLAS})
+  endif()
+  message(STATUS "Benchmark reference BLAS: ${FMM_BLAS_LIB}")
+  target_compile_definitions(bench_fmm PRIVATE FMM_HAVE_CBLAS FMM_BLAS_NAME="${FMM_BLAS_LIB}")
+  target_include_directories(bench_fmm PRIVATE ${FMM_CBLAS_INCLUDE})
+  target_link_libraries(bench_fmm PRIVATE ${FMM_BLAS_LIB})
+endif()
