@@ -1,0 +1,7 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\node (S) at (0,0) {$S$}; \node (R) at (4.6,0) {$R$};
+\node (FS) at (0,-2.3) {$F(S)$}; \node (FR) at (4.6,-2.3) {$F(R)$};
+\draw[->] (S)--node[above]{$h$}(R); \draw[->] (S)--node[left]{$c$}(FS);
+\draw[->] (FS)--node[below]{$F(h)$}(FR); \draw[->] (FR)--node[right]{$\alpha$}(R);
+\end{tikzpicture}\end{document}

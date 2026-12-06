@@ -1,0 +1,7 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\tikzset{call/.style={draw,rectangle split,rectangle split parts=2,rectangle split horizontal=false,minimum width=1.5cm,align=center,inner sep=3pt}}
+\foreach \n/\x/\y/\s/\v in {r/0/0/{[1,4]}/24,a/-3/-1.9/{[1,2]}/2,b/3/-1.9/{[3,4]}/12,c/-4.5/-3.8/{[1,1]}/1,d/-1.5/-3.8/{[2,2]}/2,e/1.5/-3.8/{[3,3]}/3,f/4.5/-3.8/{[4,4]}/4}
+ \node[call] (\n) at (\x,\y) {$\s$\nodepart{two}$\v$};
+\foreach \p/\q in {r/a,r/b,a/c,a/d,b/e,b/f} \draw[->] (\p)--(\q);
+\end{tikzpicture}\end{document}
