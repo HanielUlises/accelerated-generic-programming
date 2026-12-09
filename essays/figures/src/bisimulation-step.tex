@@ -1,0 +1,14 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\node (x) at (0,0) {$x$}; \node (y) at (6.4,0) {$y$};
+\node (X) at (0,-1.6) {$\mathtt{Mul}\{a,\,b\}$}; \node (Y) at (6.4,-1.6) {$\mathtt{Mul}\{c,\,d\}$};
+\draw[->] (x)--node[left,small]{unfold}(X); \draw[->] (y)--node[right,small]{unfold}(Y);
+\draw[rel] (x)--node[above]{$R$}(y);
+\draw[double,double distance=1.6pt,shorten <=4pt,shorten >=4pt] (X)--node[above=2pt,small]{same constructor, same data}(Y);
+\node (a) at (-.65,-3.1) {$a$}; \node (b) at (.65,-3.1) {$b$};
+\node (c) at (5.75,-3.1) {$c$}; \node (d) at (7.05,-3.1) {$d$};
+\draw[->] (X.south-|a)--(a); \draw[->] (X.south-|b)--(b);
+\draw[->] (Y.south-|c)--(c); \draw[->] (Y.south-|d)--(d);
+\draw[rel] (a) to[out=-50,in=-130] node[below]{$R$} (c);
+\draw[rel] (b) to[out=-40,in=-140] node[above]{$R$} (d);
+\end{tikzpicture}\end{document}

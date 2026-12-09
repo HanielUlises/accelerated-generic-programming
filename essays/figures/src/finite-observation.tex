@@ -1,0 +1,14 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\foreach \r/\y/\n in {a/0/{$\mathtt{mul\_chain}(1)$},b/-1.7/{$\mathtt{cut\_chain}(1,m)$}}{
+  \node[anchor=west] at (-3.2,\y) {\n};
+  \foreach \i in {1,2,4}{\node[state] (\r\i) at (1.6*\i-1.2,\y) {$\times$};}
+  \node (\r3) at (3.6,\y) {$\cdots$};
+  \draw[->] (\r1)--(\r2); \draw[->] (\r2)--(\r3); \draw[->] (\r3)--(\r4);}
+\node[state] (a5) at (6.8,0) {$\times$}; \node[state] (a6) at (8.4,0) {$\times$}; \node (a7) at (9.7,0) {$\cdots$};
+\draw[->] (a4)--(a5); \draw[->] (a5)--(a6); \draw[->] (a6)--(a7);
+\node[state,tone2] (b5) at (6.8,-1.7) {$0$}; \draw[->] (b4)--(b5);
+\foreach \x/\t in {.4/1,2/2,5.2/{m-1},6.8/m,8.4/{m+1}} \node[small] at (\x,.8) {$\t$};
+\draw[rel] (6,1)--(6,-2.4);
+\node[small,anchor=east] at (5.95,-2.55) {observations of depth $k<m$};
+\end{tikzpicture}\end{document}

@@ -1,0 +1,15 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\foreach \i/\s in {0/n,1/{n+1}}{
+  \node (u\i) at (5.2*\i,0) {$u_{\s}$};
+  \node (l\i) at (5.2*\i+1.9,1.15) {$\ell_{\s}$};
+  \node (m\i) at (5.2*\i,-2.1) {$\mathtt{mul\_chain}(\s)$};
+  \node (c\i) at (5.2*\i+1.9,-3.25) {$c_{\s}$};
+  \draw[->] (u\i)--(l\i); \draw[->] (m\i)--(c\i);
+  \draw[rel] (u\i)--(m\i);
+  \draw[rel] (l\i)--(c\i);}
+\node (u2) at (9.6,0) {$\cdots$}; \node (m2) at (9.6,-2.1) {$\cdots$};
+\begin{scope}[on background layer]
+\draw[->] (u0)--(u1); \draw[->] (u1)--(u2); \draw[->] (m0)--(m1); \draw[->] (m1)--(m2);
+\end{scope}
+\end{tikzpicture}\end{document}
