@@ -1,0 +1,9 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro\v{1+mod(\i,2)}\pgfmathtruncatemacro\odd{mod(\i,2)}
+ \ifnum\odd=1 \node[state,tone1] (s\i) at (120-60*\i:1.55) {$\v$};\else \node[state] (s\i) at (120-60*\i:1.55) {$\v$};\fi}
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro\j{mod(\i+1,6)}\draw[->] (s\i) to[bend left=14] (s\j);}
+\draw[->,line width=.8pt] (2.7,0)--node[above,small]{merge}(4.5,0);
+\node[state,label={[small]left:$0$}] (a) at (5.9,0) {$1$}; \node[state,tone1,label={[small]right:$1$}] (b) at (8,0) {$2$};
+\draw[->] (a) to[bend left=35] (b); \draw[->] (b) to[bend left=35] (a);
+\end{tikzpicture}\end{document}

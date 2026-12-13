@@ -1,0 +1,11 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\foreach \i/\v in {0/1,1/2} \node[state,label={[small]below:$x_\i$}] (x\i) at (1.8*\i,0) {$\v$};
+\draw[->] (x0)--(x1); \draw[->] (x1) to[out=125,in=55] (x0);
+\foreach \i/\v in {0/1,1/2,2/1} \node[state,label={[small]below:$y_\i$}] (y\i) at (5.4+1.8*\i,0) {$\v$};
+\draw[->] (y0)--(y1); \draw[->] (y1)--(y2); \draw[->] (y2) to[out=130,in=50] (y0);
+\tikzset{pr/.style={align=center,minimum width=1.7cm}}
+\foreach \i/\a/\b/\c in {0/0/0/{1=1},1/1/1/{2=2},2/0/2/{1=1}} \node[pr] (p\i) at (3*\i,-2.2) {$(x_\a,y_\b)$\\[1pt]\footnotesize$\c$};
+\node[pr,draw,tone1] (p3) at (9,-2.2) {$(x_1,y_0)$\\[1pt]\footnotesize$2\neq1$};
+\draw[->] (p0)--(p1); \draw[->] (p1)--(p2); \draw[->] (p2)--(p3);
+\end{tikzpicture}\end{document}

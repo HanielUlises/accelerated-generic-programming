@@ -1,0 +1,8 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\tikzset{obj/.style={align=center}}
+\node[obj] (r) at (0,0) {regular expression\\[-1pt]\footnotesize a finite tree};
+\node[obj] (a) at (5.2,0) {automaton\\[-1pt]$\footnotesize c:S\to F(S)$};
+\node[obj] (l) at (10.2,0) {language\\[-1pt]\footnotesize an infinite tree};
+\draw[->] (r)--node[above,small]{fold}(a); \draw[->] (a)--node[above,small]{unfold}(l);
+\end{tikzpicture}\end{document}
