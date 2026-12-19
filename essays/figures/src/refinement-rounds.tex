@@ -1,0 +1,11 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\tikzset{A/.style={},B/.style={tone1},C/.style={tone2},D/.style={pattern=north east lines,pattern color=black!55}}
+\foreach \p/\va/\vb/\vc/\vd/\ve/\vf/\t in {0/A/A/A/A/A/A/{initially: 1 colour},1/A/B/C/B/A/A/{round 1: 3 colours},2/A/B/C/B/A/D/{round 2: 4 colours, stable}}{
+ \begin{scope}[xshift=5.1cm*\p]
+  \foreach \n/\s/\x/\y in {1/\va/0/0,2/\vb/.95/0,3/\vc/1.9/0,4/\vd/2.85/0,5/\ve/3.8/0,6/\vf/1.9/1.15}
+    \node[state,\s,minimum size=15pt] (v\n) at (\x,\y) {};
+  \draw (v1)--(v2)--(v3)--(v4)--(v5) (v3)--(v6);
+  \node[small] at (1.9,-.85) {\t};
+ \end{scope}}
+\end{tikzpicture}\end{document}

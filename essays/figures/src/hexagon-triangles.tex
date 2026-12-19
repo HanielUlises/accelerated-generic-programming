@@ -1,0 +1,7 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\foreach \i in {0,...,5} \node[state,minimum size=13pt] (h\i) at (60*\i:1.3) {};
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro\j{mod(\i+1,6)}\draw (h\i)--(h\j);}
+\foreach \k/\c in {a/4.6,b/7.2}{\foreach \i in {0,1,2} \node[state,minimum size=13pt] (\k\i) at ($(\c,-.2)+(90+120*\i:.95)$) {}; \draw (\k0)--(\k1)--(\k2)--(\k0);}
+\node[lab] at (0,-1.95) {$C_6$}; \node[lab] at (5.9,-1.95) {$C_3+C_3$};
+\end{tikzpicture}\end{document}

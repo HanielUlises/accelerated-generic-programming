@@ -1,0 +1,15 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\begin{axis}[name=A,width=6.9cm,xmode=log,ymode=log,log basis x=2,title={random graph, average degree 8},xlabel={vertices},ylabel={time (ms)},xtick={4096,16384,65536,262144,1048576},xmin=3400,xmax=1300000,ymin=.01,ymax=10000]
+\addplot[s3] coordinates {(4096,1.655) (16384,7.950) (65536,37.089) (262144,360.816) (1048576,3000.416) } node[endlab,yshift=3pt]{worklist};
+\addplot[s1] coordinates {(4096,2.331) (16384,10.686) (65536,55.501) (262144,351.126) (1048576,1525.820) } node[endlab,yshift=-3pt]{rounds, 1 thread};
+\addplot[s2] coordinates {(4096,1.061) (16384,2.886) (65536,11.117) (262144,63.942) (1048576,283.398) } node[endlab,yshift=-2pt]{rounds, 8 threads};
+\end{axis}
+\begin{axis}[name=B,at={(A.south east)},anchor=south west,xshift=3.5cm,width=6.9cm,xmode=log,ymode=log,log basis x=2,title={path},xlabel={vertices},xtick={256,1024,4096,16384},xmin=220,xmax=19000,ymin=.01,ymax=10000]
+\addplot[s3] coordinates {(256,0.021) (1024,0.080) (4096,0.340) (16384,1.553) } node[endlab]{worklist};
+\addplot[s1] coordinates {(256,1.439) (1024,15.848) (4096,258.255) (16384,5238.984) } node[endlab,yshift=3pt]{1 thread};
+\addplot[s2] coordinates {(256,2.897) (1024,18.583) (4096,155.890) (16384,2087.470) } node[endlab,yshift=-3pt]{8 threads};
+\end{axis}
+\pgfresetboundingbox
+\path ($(A.south west)+(-1.45,-1.15)$) rectangle ($(B.north east)+(1.7,.65)$);
+\end{tikzpicture}\end{document}
