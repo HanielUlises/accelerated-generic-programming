@@ -1,0 +1,7 @@
+# cblas = /usr/lib/x86_64-linux-gnu/libcblas.so
+# reps=4 (minimum reported), cutoff=256, steady_clock
+algorithm           n      seconds   GFLOP/s*    max_error
+rec8             1024     0.230989       9.30    4.237e-14
+strassen         1024     0.226106       9.50    2.142e-13
+winograd         1024     0.207039      10.37    4.154e-13
+# * 2n^3 / time for every algorithm, i.e. classical-equivalent rate

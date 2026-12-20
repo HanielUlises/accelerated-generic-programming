@@ -1,0 +1,18 @@
+# cblas = /usr/lib/x86_64-linux-gnu/libcblas.so
+# reps=3 (minimum reported), cutoff=64, steady_clock
+algorithm           n      seconds   GFLOP/s*             
+blocked          1000     0.275184       7.27
+rec8             1000     0.256780       7.79
+rec64            1000     0.242302       8.25
+strassen         1000     0.170830      11.71
+winograd         1000     0.166933      11.98
+dps48            1000     0.235979       8.48
+cblas            1000     0.147832      13.53
+blocked          1500     0.929502       7.26
+rec8             1500     0.918786       7.35
+rec64            1500     1.210219       5.58
+strassen         1500     0.560802      12.04
+winograd         1500     0.485084      13.92
+dps48            1500     1.125020       6.00
+cblas            1500     0.487266      13.85
+# * 2n^3 / time for every algorithm, i.e. classical-equivalent rate

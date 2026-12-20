@@ -1,0 +1,28 @@
+# cblas = /usr/lib/x86_64-linux-gnu/libcblas.so
+# reps=5 (minimum reported), cutoff=64, steady_clock
+algorithm           n      seconds   GFLOP/s*    max_error
+naive             256     0.004183       8.02    2.485e-14
+blocked           256     0.003988       8.41    2.485e-14
+rec8              256     0.003240      10.36    9.216e-15
+rec64             256     0.003149      10.66    9.216e-15
+strassen          256     0.002824      11.88    4.807e-14
+winograd          256     0.002796      12.00    7.244e-14
+dps48             256     0.003614       9.28    3.514e-14
+cblas             256     0.002694      12.46    1.832e-14
+naive             512     0.035503       7.56    5.653e-14
+blocked           512     0.036827       7.29    5.653e-14
+rec8              512     0.026821      10.01    1.240e-14
+rec64             512     0.030459       8.81    8.901e-15
+strassen          512     0.020853      12.87    1.460e-13
+winograd          512     0.020842      12.88    3.709e-13
+dps48             512     0.039461       6.80    1.446e-13
+cblas             512     0.020682      12.98    1.625e-14
+naive            1024     0.350657       6.12    1.326e-13
+blocked          1024     0.303072       7.09    1.326e-13
+rec8             1024     0.231722       9.27    1.841e-14
+rec64            1024     0.217625       9.87    1.762e-14
+strassen         1024     0.155661      13.80    4.672e-13
+winograd         1024     0.151292      14.19    1.286e-12
+dps48            1024     0.224278       9.58    3.067e-13
+cblas            1024     0.161478      13.30    4.362e-14
+# * 2n^3 / time for every algorithm, i.e. classical-equivalent rate
