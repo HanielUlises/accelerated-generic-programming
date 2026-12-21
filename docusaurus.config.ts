@@ -75,7 +75,7 @@ const config: Config = {
           path: 'docs',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
-          editUrl: `https://github.com/${organizationName}/${projectName}/edit/main/`,
+          editUrl: `https://github.com/${organizationName}/${projectName}/edit/blog/`,
           showLastUpdateTime: true,
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
@@ -92,7 +92,7 @@ const config: Config = {
           postsPerPage: 10,
           showReadingTime: false,
           onUntruncatedBlogPosts: 'throw',
-          editUrl: `https://github.com/${organizationName}/${projectName}/edit/main/`,
+          editUrl: `https://github.com/${organizationName}/${projectName}/edit/blog/`,
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           feedOptions: {

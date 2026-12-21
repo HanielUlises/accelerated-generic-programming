@@ -184,7 +184,7 @@ Colour refinement is not an isomorphism test. It cannot separate two regular
 graphs of the same degree and size. The results on small graphs are a check of the implementation, since the theorem
 has been known for three decades.
 
-The code is in the [`code` branch](https://github.com/HanielUlises/high-performance-cpp/tree/code/finite-model-theory) of this site's repository. The next note,
+The code is in the [`main` branch](https://github.com/HanielUlises/high-performance-cpp/tree/main/finite-model-theory) of this site's repository. The next note,
 [Bisimulation and Modal Logic](/essays/bisimulation-and-modal-logic), removes the counting.
 
 ## References
