@@ -380,7 +380,7 @@ Winograd's variant saves three additions per level and is the least accurate, a 
 
 The implementation consists of three headers, a test file, a benchmark, and the script that
 converts the catalogue's rank-48 coefficients. The tests pass with GCC 14.3, GCC 15 and Clang 18.
-The code is on the [`main` branch](https://github.com/HanielUlises/generic-computation-cpp/tree/main/fast-matmul)
+The code is on the [`main` branch](https://github.com/HanielUlises/fast-generic-cpp/tree/main/fast-matmul)
 of this site's repository, with the raw measurements in `results/`.
 
 ## References
