@@ -181,7 +181,7 @@ logic is to first-order logic. Colcombet, Doumane and Kuperberg proved the corre
 over finite structures in 2025.
 
 The theorems are classical and the experiments are not evidence for them beyond the sizes stated.
-The code and the tests are in the [`main` branch](https://github.com/HanielUlises/fast-generic-cpp/tree/main/finite-model-theory) of this site's repository.
+The code and the tests are in the [`main` branch](https://github.com/HanielUlises/accelerated-generic-computation/tree/main/finite-model-theory) of this site's repository.
 
 ## References
 
