@@ -1,0 +1,10 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\foreach \w in {0,...,3} \node[state,minimum size=21pt] (f\w) at (2.6*\w,0) {$\w$};
+\foreach \w in {0,1,2} \node[state,minimum size=21pt,tone1] (h\w) at (2.6*\w,-2.2) {$\w$};
+\node[lab,anchor=east] at (-.8,0) {lock free}; \node[lab,anchor=east] at (-.8,-2.2) {lock held};
+\foreach \w/\v in {0/1,1/2,2/3} \draw[->] (f\w)--node[above,small]{request}(f\v);
+\foreach \w/\v in {0/1,1/2} \draw[->] (h\w)--node[below,small]{request}(h\v);
+\draw[->] (h0)--node[left,small]{release}(f0); \draw[->] (h1)--(f1); \draw[->] (h2)--(f2);
+\draw[->] (f1)--(h0); \draw[->] (f2)--(h1); \draw[->] (f3)--node[right,small,inner sep=6pt]{enter}(h2);
+\end{tikzpicture}\end{document}

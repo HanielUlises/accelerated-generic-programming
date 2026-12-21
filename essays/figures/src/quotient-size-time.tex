@@ -1,0 +1,12 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\begin{axis}[name=A,ymode=log,xlabel={processes},ylabel={states},title={size},xtick={4,8,12,16},xmin=3.5,xmax=18.5,ymin=5,ymax=10000000]
+\addplot[s1] coordinates {(4,48) (6,256) (8,1280) (10,6144) (12,28672) (14,131072) (16,589824) (18,2621440) } node[pos=.75,above left,font=\footnotesize]{system};
+\addplot[s2] coordinates {(4,9) (6,13) (8,17) (10,21) (12,25) (14,29) (16,33) (18,37) } node[pos=.75,above,font=\footnotesize,yshift=2pt]{quotient};
+\end{axis}
+\begin{axis}[at={(A.south east)},anchor=south west,xshift=1.9cm,ymode=log,xlabel={processes},ylabel={time (ms)},title={cost},xtick={4,8,12,16},xmin=3.5,xmax=18.5,ymin=.01,ymax=2000]
+\addplot[s3] coordinates {(4,0.0727) (6,0.1285) (8,0.3971) (10,0.7136) (12,5.7616) (14,18.9815) (16,101.8749) (18,665.5533) } node[endlab]{refine};
+\addplot[s1] coordinates {(4,0.1251) (6,0.1506) (8,0.2111) (10,0.2263) (12,0.4211) (14,2.3212) (16,23.7849) (18,138.8687) } node[endlab,yshift=-2pt]{check system};
+\addplot[s2] coordinates {(4,0.04622) (6,0.04576) (8,0.04957) (10,0.05455) (12,0.05625) (14,0.06277) (16,0.06478) (18,0.06455) } node[pos=.8,above,font=\footnotesize]{check quotient};
+\end{axis}
+\end{tikzpicture}\end{document}

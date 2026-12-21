@@ -1,0 +1,7 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\node[state] (x) at (0,0) {$x$}; \node[state,tone1] (a) at (-.95,-1.7) {$p$}; \node[state,tone1] (b) at (.95,-1.7) {$p$};
+\draw[->] (x)--(a); \draw[->] (x)--(b);
+\node[state] (y) at (5.2,0) {$y$}; \node[state,tone1] (c) at (5.2,-1.7) {$p$}; \draw[->] (y)--(c);
+\draw[rel] (x)--(y); \draw[rel] (b)--(c); \draw[rel] (a) to[out=-35,in=-145] (c);
+\end{tikzpicture}\end{document}
