@@ -5,7 +5,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 const organizationName = 'HanielUlises';
-const projectName = 'accelerated-generic-computation';
+const projectName = 'accelerated-generic-programming';
 
 // Overridable so the same tree can be served from a custom domain
 // (BASE_URL=/) or from https://<user>.github.io/<repo>/ (the default).
@@ -13,7 +13,7 @@ const url = process.env.SITE_URL ?? `https://${organizationName.toLowerCase()}.g
 const baseUrl = process.env.BASE_URL ?? `/${projectName}/`;
 
 const config: Config = {
-  title: 'Accelerated Generic Computation in C++',
+  title: 'Accelerated Generic Programming in C++',
   tagline: 'Mathematics · Abstraction · Computation',
   favicon: 'img/favicon.ico',
 
@@ -97,7 +97,7 @@ const config: Config = {
           rehypePlugins: [rehypeKatex],
           feedOptions: {
             type: 'all',
-            title: 'Accelerated Generic Computation in C++ — Essays and Notes',
+            title: 'Accelerated Generic Programming in C++ — Essays and Notes',
             copyright: `© ${new Date().getFullYear()} ${organizationName}`,
           },
         },
@@ -134,7 +134,7 @@ const config: Config = {
     },
     tableOfContents: {minHeadingLevel: 2, maxHeadingLevel: 4},
     navbar: {
-      title: 'Accelerated Generic Computation in C++',
+      title: 'Accelerated Generic Programming in C++',
       hideOnScroll: false,
       items: [
         {type: 'docSidebar', sidebarId: 'reference', label: 'Reference', position: 'left'},

@@ -1,4 +1,4 @@
-# Accelerated Generic Computation in C++
+# Accelerated Generic Programming in C++
 
 A technical reference for modern C++, mathematical foundations, generic programming, and
 performance-oriented computation.
