@@ -1,7 +1,7 @@
 # Code for the essays
 
-This branch holds the code behind the essays on the `main` branch. It shares no history with the
-site.
+This branch holds the code behind the essays. The site itself, and its history, are on the `blog`
+branch.
 
 | Directory | Essays |
 | --- | --- |
