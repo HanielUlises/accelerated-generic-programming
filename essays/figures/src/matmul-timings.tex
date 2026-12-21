@@ -1,0 +1,9 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7.2cm,xbar,/pgf/bar shift=0pt,bar width=9pt,xmin=0,xmax=2.6,ymajorgrids=false,xmajorgrids,y dir=reverse,
+ ytick={0,...,6},yticklabels={blocked,{\texttt{rec8}, 8 products},{Strassen, 7},{Strassen--Winograd, 7},{\texttt{rec64}, 64 products},{rank 48, 48},{ATLAS \texttt{dgemm}}},
+ xlabel={seconds, $n=2048$},ytick style={draw=none},enlarge y limits=.1,nodes near coords,every node near coord/.append style={anchor=west,xshift=1pt},nodes near coords style={anchor=west,font=\footnotesize,black,opacity=1},point meta=explicit symbolic]
+\addplot[draw=black,line width=.45pt,fill=none] coordinates {(2.33,0)[2.33] (1.81,1)[1.81] (1.93,4)[1.93] (1.24,6)[1.24]};
+\addplot[draw=black,line width=.45pt,fill=black,fill opacity=.3] coordinates {(1.10,2)[1.10] (1.08,3)[1.08] (1.97,5)[1.97]};
+\end{axis}
+\end{tikzpicture}\end{document}

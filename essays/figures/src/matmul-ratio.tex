@@ -1,0 +1,9 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.2cm,xmode=log,log basis x=2,xtick={128,256,512,1024,2048},xticklabels={128,256,512,1024,2048},xmin=110,xmax=2400,ymin=.5,ymax=1.75,ytick={.6,.8,1,1.2,1.4,1.6},xlabel={$n$},ylabel={time relative to control}]
+\draw[black,opacity=.5,line width=.5pt] (axis cs:110,1)--(axis cs:2400,1);
+\addplot[s1] coordinates {(128,1.008) (256,0.870) (512,0.780) (1024,0.650)  (2048,0.608)} node[endlab]{Strassen};
+\addplot[s2] coordinates {(128,1.162) (256,0.936) (512,0.786) (1024,0.666)  (2048,0.597)} node[endlab,yshift=-7pt]{Winograd};
+\addplot[s3] coordinates {(128,1.647) (256,1.168) (512,1.194) (1024,1.047)  (2048,1.021)} node[endlab]{rank 48};
+\end{axis}
+\end{tikzpicture}\end{document}

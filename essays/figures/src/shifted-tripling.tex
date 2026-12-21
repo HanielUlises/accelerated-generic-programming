@@ -1,0 +1,17 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\def\u{.72}
+\foreach \i in {0,...,3} \draw (\i*\u,0) rectangle +(\u,\u);
+\foreach \i in {4,...,9} \draw[tone1] (\i*\u,0) rectangle +(\u,\u);
+\foreach \i in {10,...,13} \draw (\i*\u,0) rectangle +(\u,\u);
+\node at (-.45,.5*\u) {$Y$};
+\node[above] at (2*\u,\u) {$P_1$}; \node[above] at (7*\u,\u) {$\varepsilon Q$}; \node[above] at (12*\u,\u) {$P_2$};
+\begin{scope}[yshift=-2.2cm]
+\foreach \i in {0,...,5} \draw (\i*\u,0) rectangle +(\u,\u);
+\foreach \i in {6,...,9} \draw[tone2] (\i*\u,0) rectangle +(\u,\u);
+\foreach \i in {10,...,15} \draw (\i*\u,0) rectangle +(\u,\u);
+\node at (-1.0,.5*\u) {$Z=AY$};
+\node[above] at (3*\u,\u) {$AP_1+O(\varepsilon)$}; \node[above] at (8*\u,\u) {middle of $\varepsilon AQ$}; \node[above] at (13*\u,\u) {$AP_2+O(\varepsilon)$};
+\draw (4*\u,-.18) -- ++(0,-.14) -- (12*\u,-.32) node[midway,below,small]{support of $\varepsilon AQ$} -- ++(0,.14);
+\end{scope}
+\end{tikzpicture}\end{document}

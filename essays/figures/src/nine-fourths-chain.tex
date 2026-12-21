@@ -1,0 +1,10 @@
+\input{style}
+\begin{document}\begin{tikzpicture}
+\tikzset{st/.style={align=center}}
+\node[st] (a) at (0,0) {shifted tripling\\[-1pt]\footnotesize 3 from 1, modulo $\varepsilon$};
+\node[st] (b) at (4,0) {packing\\[-1pt]\footnotesize $c+2$ from $c$};
+\node[st] (c) at (7.6,0) {$2d$ variables\\[1pt]\footnotesize gain $\bigl(\tfrac{c+2}{c}\bigr)^{2d}$};
+\node[st] (d) at (11.6,0) {block identity\\[-1pt]\footnotesize $v\times v$ with $r$ products};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
+\draw[->] (d.south) -- ++(0,-.75) node[below,small] {$O(n^{\log_v r})$, \ $\log_v r\to 9/4$ as $c\to\infty$};
+\end{tikzpicture}\end{document}
