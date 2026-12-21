@@ -120,11 +120,11 @@ const material: Part[] = [
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="High Performance C++"
+      title="Generic Computation in C++"
       description="A technical reference for modern C++, mathematical foundations, generic programming and performance-oriented computation.">
       <main className={styles.page}>
         <header className={styles.masthead}>
-          <h1 className={styles.title}>High Performance C++</h1>
+          <h1 className={styles.title}>Generic Computation in C++</h1>
           <p className={styles.subtitle}>Mathematics · Abstraction · Computation</p>
           <p className={styles.abstract}>
             A technical reference for modern C++, mathematical foundations, generic

@@ -33,8 +33,8 @@ A human-readable summary is at:
 
 Suggested attribution:
 
-  "High Performance C++" by Haniel Ulises, licensed under CC BY 4.0.
-  https://github.com/HanielUlises/high-performance-cpp
+  "Generic Computation in C++" by Haniel Ulises, licensed under CC BY 4.0.
+  https://github.com/HanielUlises/generic-computation-cpp
 
 Code in this repository, including the C++ examples embedded in the prose, is
 licensed separately under the MIT License. See LICENSE.
